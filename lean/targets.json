@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-113913-FB34-oeis-a373312-unit-reversion-square-parity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A(x)=\\sum_{n\\ge 1}a(n)x^n\\in\\mathbb{Z}[[x]]$ be the formal power series with $a(1)=1$ satisfying\n\n$$\nA(x)^2=A\\!\\left(\\frac{xA(x)}{(1-A(x))^2}\\right).\n$$\n\nHanna conjectured that for every integer $n\\ge 1$, the following equivalence holds.\n\n$$\na(n)\\equiv 1\\pmod{2}\\quad\\Longleftrightarrow\\quad\\exists\\,k\\in\\mathbb{Z}_{\\ge 1}\\ \\text{such that}\\ n=2^k-1.\n$$",
+          "title": "Hanna’s parity conjecture for OEIS A373312",
+          "value": "The conjecture gives the exact support modulo two of a series specified by a nonlinear composition identity. The odd coefficients occur precisely at the Mersenne indices."
+        },
+        "zh": {
+          "statement": "设 $A(x)=\\sum_{n\\ge 1}a(n)x^n\\in\\mathbb{Z}[[x]]$ 是满足 $a(1)=1$ 及下列方程的形式幂级数。\n\n$$\nA(x)^2=A\\!\\left(\\frac{xA(x)}{(1-A(x))^2}\\right).\n$$\n\n汉纳猜想对每个正整数 $n$，下列等价关系成立。\n\n$$\na(n)\\equiv 1\\pmod{2}\\quad\\Longleftrightarrow\\quad\\exists\\,k\\in\\mathbb{Z}_{\\ge 1},\\ n=2^k-1.\n$$",
+          "title": "汉纳关于 OEIS A373312 的奇偶性猜想",
+          "value": "此猜想刻画了由非线性复合方程定义的级数在模二后哪些系数非零。奇数系数恰好出现在梅森数下标处。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "A373312, COMMENTS, sole item, “Conjecture: a(n) == 1 (mod 2) iff n = 2^k - 1 for k >= 1.” See also OFFSET (1,2), FORMULA (1), and the leading term in EXAMPLE.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna posed the conjecture in OEIS A373312. TrureTuring proves the entire positive-index parity equivalence in hanna_conjecture at 1161e97e2525bf5f234321685d4420c8c52f30a4. The same module establishes existence and uniqueness for the normalized defining equation.",
+        "revision": "bb7c6313ce4a6d80894425d0349dbfae1d7ba5fb",
+        "sha256": "0ef9bf3c3f5a78f45d0c2977285b2e802d40ca3981defa75e09a252507d10f10"
+      },
+      "state": "preparing",
+      "target_digest": "9c77d25da8ce2f1fa817e0854366762499bf77cf59b579837c415bfbf545d413"
+    }
+  }
 }
