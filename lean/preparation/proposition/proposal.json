@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A(x)=\\sum_{n\\ge 1}a(n)x^n\\in\\mathbb{Z}[[x]]$ be the formal power series",
+      "id": "series-domain",
+      "lean_fragment": "∀ (A : PowerSeries ℤ),\n    constantCoeff A = 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "be the formal power series with $a(1)=1$ satisfying",
+      "id": "linear-normalization",
+      "lean_fragment": "constantCoeff A = 0 →\n    coeff 1 A = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A(x)^2=A\\!\\left(\\frac{xA(x)}{(1-A(x))^2}\\right).",
+      "id": "functional-equation",
+      "lean_fragment": "A ^ 2 = A.subst (X * A * invOfUnit (1 - A) 1 ^ 2) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The denominator $(1-A(x))^2$ is a unit with constant term one. The argument on the right has zero constant term, so formal substitution is defined.",
+      "id": "formal-operations",
+      "lean_fragment": "X * A * invOfUnit (1 - A) 1 ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Hanna conjectured that for every integer $n\\ge 1$, the following equivalence holds.",
+      "id": "positive-index",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n)\\equiv 1\\pmod{2}\\quad\\Longleftrightarrow\\quad\\exists\\,k\\in\\mathbb{Z}_{\\ge 1}\\ \\text{such that}\\ n=2^k-1.",
+      "id": "parity-equivalence",
+      "lean_fragment": "Odd (coeff n A) ↔ ∃ k : ℕ, 1 ≤ k ∧ n = 2 ^ k - 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-bb7c6313ce4a6d80894425d0349dbfae1d7ba5fb",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target states the equivalence for every normalized integer series satisfying FORMULA (1) and every positive index. TrureTuring’s generating_equation and generating_unique identify that domain with the single OEIS series.",
+      "credit": "Paul D. Hanna is credited for the conjecture in OEIS A373312, COMMENTS. The AUTHOR line dates the entry to June 25, 2024. The fixed TrureTuring declaration hanna_conjecture supplies the later full parity proof.",
+      "motivation": "The nonlinear composition equation defines an integer generating series. Hanna’s conjecture characterizes its entire support modulo two by the Mersenne indices.",
+      "statement": "Let $A(x)=\\sum_{n\\ge 1}a(n)x^n\\in\\mathbb{Z}[[x]]$ be the formal power series with $a(1)=1$ satisfying\n\n$$\nA(x)^2=A\\!\\left(\\frac{xA(x)}{(1-A(x))^2}\\right).\n$$\n\nHanna conjectured that for every integer $n\\ge 1$, the following equivalence holds.\n\n$$\na(n)\\equiv 1\\pmod{2}\\quad\\Longleftrightarrow\\quad\\exists\\,k\\in\\mathbb{Z}_{\\ge 1}\\ \\text{such that}\\ n=2^k-1.\n$$",
+      "title": "Hanna’s parity conjecture for OEIS A373312"
+    },
+    "zh": {
+      "contribution": "冻结目标对每个满足 FORMULA (1) 和归一化条件的整数形式幂级数、每个正整数下标陈述奇性等价。固定上游的存在性和唯一性声明将该范围对应到 OEIS 的唯一生成级数。",
+      "credit": "猜想归于 OEIS A373312 的 Paul D. Hanna，出处为 COMMENTS 的唯一一条评论。2024 年 6 月 25 日是条目的 AUTHOR 栏日期。后续完整证明由固定提交中的 TrureTuring 声明 hanna_conjecture 提供。",
+      "motivation": "非线性复合方程确定一条整数生成级数。汉纳的猜想把它在模二下的所有非零系数下标刻画为梅森数。",
+      "statement": "设 $A(x)=\\sum_{n\\ge 1}a(n)x^n\\in\\mathbb{Z}[[x]]$ 是满足 $a(1)=1$ 及下列方程的形式幂级数。\n\n$$\nA(x)^2=A\\!\\left(\\frac{xA(x)}{(1-A(x))^2}\\right).\n$$\n\n汉纳猜想对每个正整数 $n$，下列等价关系成立。\n\n$$\na(n)\\equiv 1\\pmod{2}\\quad\\Longleftrightarrow\\quad\\exists\\,k\\in\\mathbb{Z}_{\\ge 1},\\ n=2^k-1.\n$$",
+      "title": "汉纳关于 OEIS A373312 的奇偶性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-113913-FB34-oeis-a373312-unit-reversion-square-parity",
+  "review_scope": {
+    "boundary_cases": "Index zero and witness zero lie outside the displayed bounds. At n = 1 the linear coefficient is one and k = 1 gives the required index. The witness bound also makes natural subtraction coincide with integer subtraction.",
+    "correspondence": {
+      "conclusion": "For every index n at least one, Odd (coeff n A) is equivalent to existence of a positive natural k with n equal to two to the k minus one.",
+      "correspondence": "The frozen Lean target universally quantifies admissible series. Fixed TrureTuring existence and uniqueness establish that there is exactly one, so the universal statement is equivalent to the claim about the series named by OEIS.",
+      "definitions": "A is an integer formal power series with coefficient a(n) in degree n. The missing constant term and the displayed leading x fix its normalization, and the denominator in FORMULA (1) is inverted as a unit.",
+      "hypotheses": "The antecedents require constant coefficient zero, degree-one coefficient one, and the exact composition identity. Both displayed formulas and the assumptions in both languages carry these conditions.",
+      "reviewer": "site-review-jWJtu3BAch-PApExZu5JV-rR6a6ccdU8mKguWwRy6ZM",
+      "scope": "The source item is the COMMENTS conjecture alone. FORMULA (2) through (7), the statements on radius and special values, and the listed cross-references are contextual assertions or references. The source has no independent open subquestion at those locations.",
+      "source_statement": "The sole COMMENTS item of OEIS A373312 asks for both directions of the parity equivalence. OFFSET and FORMULA (1), with the leading term in EXAMPLE, define the intended index range and series."
+    },
+    "dependencies": "The frozen target imports Mathlib for formal series and oddness. The optional solution imports the fixed TrureTuring module and uses generating_unique, a and hanna_conjecture.",
+    "domains": "Coefficients lie in the integers and the argument is formal. Positive integer indices n and witnesses k are represented by natural numbers with an explicit lower bound of one.",
+    "nonvacuity": "TrureTuring generating_equation certifies existence of an integer series with all three antecedents. The fixed generating_unique theorem identifies any admissible series with it.",
+    "preparer": "site-publication-bb7c6313ce4a6d80894425d0349dbfae1d7ba5fb",
+    "reviewer": "site-review-jWJtu3BAch-PApExZu5JV-rR6a6ccdU8mKguWwRy6ZM",
+    "source_sha256": "0ef9bf3c3f5a78f45d0c2977285b2e802d40ca3981defa75e09a252507d10f10",
+    "target_digest": "9c77d25da8ce2f1fa817e0854366762499bf77cf59b579837c415bfbf545d413"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "A373312, COMMENTS, sole item, “Conjecture: a(n) == 1 (mod 2) iff n = 2^k - 1 for k >= 1.” See also OFFSET (1,2), FORMULA (1), and the leading term in EXAMPLE.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna posed the conjecture in OEIS A373312. TrureTuring proves the entire positive-index parity equivalence in hanna_conjecture at 1161e97e2525bf5f234321685d4420c8c52f30a4. The same module establishes existence and uniqueness for the normalized defining equation.",
+    "revision": "bb7c6313ce4a6d80894425d0349dbfae1d7ba5fb",
+    "sha256": "0ef9bf3c3f5a78f45d0c2977285b2e802d40ca3981defa75e09a252507d10f10"
+  },
+  "source_digest": "0ef9bf3c3f5a78f45d0c2977285b2e802d40ca3981defa75e09a252507d10f10",
+  "sources": {
+    "README.md": {
+      "sha256": "0ef9bf3c3f5a78f45d0c2977285b2e802d40ca3981defa75e09a252507d10f10"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen PowerSeries\n\ndef wishpool_target_prop : Prop :=\n  ∀ (A : PowerSeries ℤ),\n    constantCoeff A = 0 →\n    coeff 1 A = 1 →\n    A ^ 2 = A.subst (X * A * invOfUnit (1 - A) 1 ^ 2) →\n    ∀ n : ℕ, 1 ≤ n →\n      (Odd (coeff n A) ↔ ∃ k : ℕ, 1 ≤ k ∧ n = 2 ^ k - 1)\n",
+    "state": "preparing",
+    "target_digest": "9c77d25da8ce2f1fa817e0854366762499bf77cf59b579837c415bfbf545d413"
+  },
+  "target_id": "proposition"
+}

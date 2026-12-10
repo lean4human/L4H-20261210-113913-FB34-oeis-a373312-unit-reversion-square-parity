@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The expansion omits the constant term and starts at degree one. Degree zero is a normalization condition and lies outside the parity claim.",
+      "clause": "series-domain",
+      "conclusion": "The parity condition refers to the coefficients of this same A at every positive index, with the integer coefficient type preserved.",
+      "definitions": "PowerSeries over the integers is the ring of formal power series in x. Its coefficient of degree n is the source quantity a(n).",
+      "dependencies": "Mathlib supplies integer PowerSeries, coeff and constantCoeff. The fixed uniqueness theorem explains the choice of quantifying admissible series.",
+      "hypotheses": "The source expansion begins at degree one. Accordingly constantCoeff A = 0 is an explicit antecedent of the frozen implication.",
+      "nonvacuity": "The first conjunct of generating_equation supplies zero constant coefficient for the fixed integer generatingSeries.",
+      "quantifiers": "Lean quantifies every admissible A. Existence and uniqueness of the normalized solution give the same single series as the OEIS wording.",
+      "scope_and_credit": "OEIS A373312 FORMULA line 241 supplies the lower index and named series. The integer formalization agrees with its integer coefficient sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first eligible index is n = 1, where k = 1 gives 2^1 − 1 = 1 and the coefficient is one by normalization.",
+      "clause": "linear-normalization",
+      "conclusion": "The linear normalization fixes which series the parity conclusion concerns and gives the claimed odd coefficient at n = 1.",
+      "definitions": "The leading x in the OEIS expansion gives a(1) = 1. Mathlib coeff 1 A reads precisely that linear coefficient.",
+      "dependencies": "The normalization is read using Mathlib coeff. The fixed existence and uniqueness theorems both carry the exact linear-coefficient condition.",
+      "hypotheses": "Lean requires the linear coefficient to equal exactly one alongside the zero constant coefficient and the defining identity.",
+      "nonvacuity": "The second conjunct of generating_equation supplies degree-one coefficient one for the same series satisfying the other hypotheses.",
+      "quantifiers": "The degree-one condition holds for each series admitted by the universally quantified antecedents.",
+      "scope_and_credit": "OEIS OFFSET starts indexing at one, and the first displayed series in EXAMPLE fixes the normalization through its leading term x.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At x = 0 the inner argument has zero constant coefficient and the denominator has constant coefficient one, so the formal operations are defined.",
+      "clause": "functional-equation",
+      "conclusion": "The fixed equation is the hypothesis identifying the series whose coefficients enter the biconditional. Lean preserves the equality in the displayed orientation.",
+      "definitions": "Lean subst denotes composition, X is the formal variable, and invOfUnit (1 - A) 1 supplies the inverse of 1 − A using its constant inverse one.",
+      "dependencies": "Mathlib supplies subst and invOfUnit for power series. The matching antecedent occurs verbatim in the fixed generating_unique declaration.",
+      "hypotheses": "The antecedent squares A on the left and substitutes X times A times the squared inverse of 1 − A on the right, with the same factors as FORMULA (1).",
+      "nonvacuity": "The equality conjunct of generating_equation uses innerSeries, which is defined by the same X, A and squared inverse expression.",
+      "quantifiers": "Every A quantified by Lean must satisfy the displayed identity before the assertion about all positive n is applied.",
+      "scope_and_credit": "The source equation is FORMULA (1) of OEIS A373312 and it is repeated in EXAMPLE. The audit treats the equation as the defining hypothesis.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree zero, the denominator is one and the inner expression is zero. There is no convergence requirement for these formal series operations.",
+      "clause": "formal-operations",
+      "conclusion": "These facts justify the formal meaning of the defining equation and preserve the exact series that is used in the parity conclusion.",
+      "definitions": "The constant part of 1 − A is one, so its formal inverse has constant part one. Squaring that inverse is division by (1 − A) squared.",
+      "dependencies": "The target uses Mathlib PowerSeries subst and invOfUnit. The fixed TrureTuring module uses exactly the same inner expression in generating_equation and generating_unique.",
+      "hypotheses": "The explicit constantCoeff A = 0 antecedent yields the asserted unit property. The factor X gives the zero constant term of the inner series.",
+      "nonvacuity": "The fixed normalized generatingSeries has constant coefficient zero and satisfies the defining equation with the indicated unit denominator.",
+      "quantifiers": "For each admissible A, its zero constant coefficient makes the denominator a unit and gives a valid zero-constant input for substitution.",
+      "scope_and_credit": "The frozen assumptions spell out the formal consequences of the expansion and denominator in OEIS FORMULA (1) and EXAMPLE.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first index n = 1 is included. The index n = 0 is excluded exactly as in the printed sequence range.",
+      "clause": "positive-index",
+      "conclusion": "For every n in that range the target asserts both directions of oddness versus the stated Mersenne index property.",
+      "definitions": "The same n indexes the degree-n coefficient and is the number compared with the expression 2^k − 1.",
+      "dependencies": "The frozen target expresses the bound with natural-number order, and the fixed hanna_conjecture accepts that same lower-bound hypothesis.",
+      "hypotheses": "The index bound is one, in agreement with OFFSET and the expansion beginning at degree one. No upper bound or extra restriction is imposed.",
+      "nonvacuity": "There is a valid series by generating_equation, and the index range itself contains n = 1 and all larger natural numbers.",
+      "quantifiers": "Both translations quantify every positive integer n. Lean uses a universal natural number binder followed by the antecedent 1 ≤ n.",
+      "scope_and_credit": "The COMMENTS assertion inherits its positive indices from A373312 OFFSET and from the stated expansion in FORMULA.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 1 the index is n = 1. The positive witness makes 2^k − 1 positive and makes natural subtraction agree with ordinary subtraction.",
+      "clause": "parity-equivalence",
+      "conclusion": "The biconditional preserves both implications. An odd coefficient gives a Mersenne index and every Mersenne index in the range gives an odd coefficient.",
+      "definitions": "Odd for an integer coefficient is precisely congruence to one modulo two. A positive integer exponent can be represented by a natural k with 1 ≤ k.",
+      "dependencies": "Generating_unique rewrites the arbitrary A to generatingSeries. The definition a then identifies its coefficient, and hanna_conjecture supplies the full biconditional at n.",
+      "hypotheses": "The coefficient belongs to the normalized series from FORMULA (1) and is tested only at n ≥ 1. The witness is explicitly constrained by k ≥ 1.",
+      "nonvacuity": "Existence of the normalized series follows from generating_equation. Its degree-one coefficient and the witness k = 1 realize the first case.",
+      "quantifiers": "For each normalized A and each positive n, the existential witness k is positive and lies inside the right-hand side of the biconditional.",
+      "scope_and_credit": "Paul D. Hanna is credited for the conjecture in the sole COMMENTS item. The full positive-index proof is credited to the later fixed TrureTuring declaration.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2f4bf24674971479b98ea74cdd430d05f28ac072f9508619dcf09736dfce1d51",
+  "repository": "lean4human/L4H-20261210-113913-FB34-oeis-a373312-unit-reversion-square-parity",
+  "reviewer_operation": "site-review-jWJtu3BAch-PApExZu5JV-rR6a6ccdU8mKguWwRy6ZM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The only conjecture in the fixed A373312 entry is the COMMENTS equivalence. Its dependencies are the integer generating series starting at degree one, the normalization visible in EXAMPLE, and FORMULA (1) with its formally defined composition. The six audited clauses cover these dependencies, the positive index range and both directions of the parity conclusion with its positive witness. The fixed TrureTuring existence and uniqueness statements justify the Lean quantifier over admissible series. The remaining formulas, values and sequence cross-references provide context and introduce no independent question in this entry.",
+  "source_digest": "0ef9bf3c3f5a78f45d0c2977285b2e802d40ca3981defa75e09a252507d10f10",
+  "target_id": "proposition"
+}
