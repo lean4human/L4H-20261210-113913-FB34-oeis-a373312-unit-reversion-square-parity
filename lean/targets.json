@@ -24,6 +24,30 @@
           "value": "此猜想刻画了由非线性复合方程定义的级数在模二后哪些系数非零。奇数系数恰好出现在梅森数下标处。"
         }
       },
+      "review": {
+        "boundary_cases": "Index zero and witness zero lie outside the displayed bounds. At n = 1 the linear coefficient is one and k = 1 gives the required index. The witness bound also makes natural subtraction coincide with integer subtraction.",
+        "correspondence": {
+          "conclusion": "For every index n at least one, Odd (coeff n A) is equivalent to existence of a positive natural k with n equal to two to the k minus one.",
+          "correspondence": "The frozen Lean target universally quantifies admissible series. Fixed TrureTuring existence and uniqueness establish that there is exactly one, so the universal statement is equivalent to the claim about the series named by OEIS.",
+          "definitions": "A is an integer formal power series with coefficient a(n) in degree n. The missing constant term and the displayed leading x fix its normalization, and the denominator in FORMULA (1) is inverted as a unit.",
+          "hypotheses": "The antecedents require constant coefficient zero, degree-one coefficient one, and the exact composition identity. Both displayed formulas and the assumptions in both languages carry these conditions.",
+          "reviewer": "site-review-jWJtu3BAch-PApExZu5JV-rR6a6ccdU8mKguWwRy6ZM",
+          "scope": "The source item is the COMMENTS conjecture alone. FORMULA (2) through (7), the statements on radius and special values, and the listed cross-references are contextual assertions or references. The source has no independent open subquestion at those locations.",
+          "source_statement": "The sole COMMENTS item of OEIS A373312 asks for both directions of the parity equivalence. OFFSET and FORMULA (1), with the leading term in EXAMPLE, define the intended index range and series."
+        },
+        "dependencies": "The frozen target imports Mathlib for formal series and oddness. The optional solution imports the fixed TrureTuring module and uses generating_unique, a and hanna_conjecture.",
+        "domains": "Coefficients lie in the integers and the argument is formal. Positive integer indices n and witnesses k are represented by natural numbers with an explicit lower bound of one.",
+        "evidence": {
+          "audit_sha256": "d7f4d624877c22250521aca80ef4bd287ec173366d59cf2f2fae8a4e01c743f0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2f4bf24674971479b98ea74cdd430d05f28ac072f9508619dcf09736dfce1d51"
+        },
+        "nonvacuity": "TrureTuring generating_equation certifies existence of an integer series with all three antecedents. The fixed generating_unique theorem identifies any admissible series with it.",
+        "preparer": "site-publication-bb7c6313ce4a6d80894425d0349dbfae1d7ba5fb",
+        "reviewer": "site-review-jWJtu3BAch-PApExZu5JV-rR6a6ccdU8mKguWwRy6ZM",
+        "source_sha256": "0ef9bf3c3f5a78f45d0c2977285b2e802d40ca3981defa75e09a252507d10f10",
+        "target_digest": "9c77d25da8ce2f1fa817e0854366762499bf77cf59b579837c415bfbf545d413"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "bb7c6313ce4a6d80894425d0349dbfae1d7ba5fb",
         "sha256": "0ef9bf3c3f5a78f45d0c2977285b2e802d40ca3981defa75e09a252507d10f10"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9c77d25da8ce2f1fa817e0854366762499bf77cf59b579837c415bfbf545d413"
     }
   }
